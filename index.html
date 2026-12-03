@@ -563,8 +563,8 @@ function playHappyBirthday(bpm) {
 // ---- 02b_phone.js ----
 // ===================== PHONE COMFORT =====================
 // Little buzzes on Android (iPhones ignore vibrate), screen stays on while the game is open, the game
-// pauses and goes quiet when the phone switches apps, fullscreen + landscape on Android when a run starts,
-// and a stray back swipe pauses the run instead of closing the page.
+// pauses and goes quiet when the phone switches apps, fullscreen on Android when a run starts (the screen
+// still turns freely with the phone: no orientation lock), and a stray back swipe pauses instead of closing.
 const VIB = { rep: 12, gift: 15, crash: 70, bonk: 60, clang: 60, trombone: [90, 60, 90], siren: [50, 40, 50, 40, 50], match: [20, 30, 20], airhorn: [40, 30, 40, 30, 80], fart: [30, 20, 60] };
 function buzz(p) { try { if (!A.muted && isTouch() && navigator.vibrate) navigator.vibrate(p); } catch (e) { /* not supported */ } }
 for (const k in VIB) { const f = SFX[k]; if (f) SFX[k] = function () { buzz(VIB[k]); return f.apply(SFX, arguments); }; }
@@ -596,9 +596,8 @@ function goBig() {
   try {
     const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
     if (!req || document.fullscreenElement || document.webkitFullscreenElement) return;
-    const lock = () => { try { const o = screen.orientation; if (o && o.lock) o.lock('landscape').catch(() => {}); } catch (e) { /* ignore */ } };
     const p = req.call(el, { navigationUI: 'hide' });
-    if (p && p.then) p.then(lock, () => {}); else lock();
+    if (p && p.catch) p.catch(() => {});
   } catch (e) { /* ignore */ }
 }
 for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, resizeSoon);
