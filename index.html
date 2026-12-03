@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1024">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex, nofollow">
 <title>Level 31 Unlocked</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,17 +18,20 @@ VOICE: a loud, warm birthday roast with arcade energy and friendly jokes
 IDEA: a pocket arcade cabinet of one Saturday: gym, mountain, phone, party
 PICTURE: hand-drawn canvas sprites and alpine scenery, the hero in every scene
 COLOUR and TYPE: alpine blue, snow white, pine green; coral, orange, teal accents; Fredoka
-LAYOUT: one letterboxed 16:9 stage, a menu card on the title screen
+LAYOUT: one letterboxed 16:9 stage, a menu card on the title screen; on an upright phone the stage turns sideways
 */
 :root{color-scheme:dark}
-html,body{margin:0;padding:0;width:100%;height:100%;background:#0b1024;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;padding:0;width:100%;height:100%;background:#0b1024;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 body{font-family:'Fredoka','Trebuchet MS','Segoe UI',system-ui,sans-serif}
-#game{position:absolute;display:block;outline:none;touch-action:none}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0}
+#game{position:absolute;left:0;top:0;display:block;outline:none;touch-action:none}
 #ui{position:absolute;left:0;top:0;width:960px;height:540px;transform-origin:0 0;pointer-events:none}
+#safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .hidden{display:none!important}
 #menu{position:absolute;left:526px;top:206px;width:396px;box-sizing:border-box;padding:16px 20px 16px;border-radius:22px;background:rgba(14,20,46,.88);box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.08);color:#fff;pointer-events:auto}
 #menu .lbl{display:block;font-weight:600;font-size:15px;color:#ffd166;margin-bottom:6px}
-#nameIn{width:100%;box-sizing:border-box;font:600 22px 'Fredoka',system-ui,sans-serif;padding:8px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;outline:none}
+#nameIn{width:100%;box-sizing:border-box;font:600 22px 'Fredoka',system-ui,sans-serif;padding:8px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;outline:none;-webkit-user-select:text;user-select:text}
 #nameIn:focus{border-color:#ff4d6d}
 #nameIn::placeholder{color:rgba(255,255,255,.42)}
 .row{display:flex;align-items:center;gap:10px;margin-top:9px}
@@ -39,19 +46,29 @@ body{font-family:'Fredoka','Trebuchet MS','Segoe UI',system-ui,sans-serif}
 .sub{margin-top:12px;font-size:13px;color:rgba(255,255,255,.62);text-align:center}
 .lv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
 .lv button{border:0;border-radius:10px;padding:8px 0;font:600 14px 'Fredoka',sans-serif;color:#fff;background:rgba(255,255,255,.12);cursor:pointer}
-.lv button:hover{background:rgba(255,255,255,.22)}
-#rotate{display:none;position:fixed;left:0;right:0;top:24px;text-align:center;color:#b9bfe6;font:600 15px 'Fredoka',system-ui,sans-serif;pointer-events:none}
-@media (orientation:portrait) and (max-width:700px){#rotate{display:block}}
+@media (hover:hover){.lv button:hover{background:rgba(255,255,255,.22)}}
+.lv button:active{background:rgba(255,77,109,.55)}
+/* phones and tablets: finger-sized controls */
+.touch #menu{top:199px;padding:14px 20px 15px}
+.touch #nameIn{padding:9px 14px}
+.touch .row{margin-top:10px}
+.touch .row .k{font-size:16px}
+.touch .sw{gap:8px}
+.touch .sw button.txt{height:40px;padding:0 18px;border-radius:20px;font-size:16px}
+.touch .btn{margin-top:12px;padding:14px 0;font-size:24px;border-radius:16px}
+.touch .sub{margin-top:10px;font-size:14px}
+.touch .lv{gap:8px}
+.touch .lv button{padding:13px 0;font-size:17px;border-radius:12px}
 
 </style>
 </head>
 <body>
-<div id="rotate">Best on a computer, or turn your phone sideways</div>
+<div id="stage">
 <canvas id="game" tabindex="0" aria-label="Level 31 Unlocked, a birthday game"></canvas>
 <div id="ui">
   <div id="menu" class="hidden">
     <label class="lbl" for="nameIn">Who's turning 31?</label>
-    <input id="nameIn" maxlength="14" placeholder="Birthday boy's name" autocomplete="off" spellcheck="false">
+    <input id="nameIn" maxlength="14" placeholder="Birthday boy's name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
     <div class="row"><span class="k">Face</span><div class="sw" id="swFace"></div></div>
     <button class="btn" id="btnStart" type="button">Start the big day</button>
     <div class="sub">or jump straight to a level</div>
@@ -63,6 +80,8 @@ body{font-family:'Fredoka','Trebuchet MS','Segoe UI',system-ui,sans-serif}
     </div>
   </div>
 </div>
+</div>
+<div id="safe"></div>
 <script>
 (function () {
 'use strict';
@@ -77,21 +96,44 @@ const FONT = "'Fredoka','Trebuchet MS','Segoe UI',system-ui,-apple-system,Roboto
 
 const cv = document.getElementById('game');
 const ctx = cv.getContext('2d');
+const stage = document.getElementById('stage');
 const uiRoot = document.getElementById('ui');
-let SCALE = 1, DPR = 1, OX = 0, OY = 0;
-
+const COARSE = (() => { try { return window.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
+if (COARSE) document.documentElement.classList.add('touch');
+// ROT: a phone held upright gets the 16:9 stage turned 90° clockwise, so it reads right way up once the
+// phone is turned sideways, even with rotation lock on. OX/OY is where the stage's top-left corner lands.
+let SCALE = 1, DPR = 1, OX = 0, OY = 0, ROT = false;
+const safeEl = document.getElementById('safe');
+function safeInsets() {
+  try { const cs = getComputedStyle(safeEl); return { t: parseFloat(cs.paddingTop) || 0, r: parseFloat(cs.paddingRight) || 0, b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0 }; } catch (e) { return { t: 0, r: 0, b: 0, l: 0 }; }
+}
+const typingName = () => !!(document.activeElement && document.activeElement.id === 'nameIn');
 function resize() {
-  const ww = window.innerWidth || W, wh = window.innerHeight || H;
-  SCALE = Math.min(ww / W, wh / H);
+  if (typingName()) return; // the on-screen keyboard is up: keep the layout still
+  const ww = window.innerWidth || W, wh = window.innerHeight || H, s = safeInsets();
+  const aw = Math.max(1, ww - s.l - s.r), ah = Math.max(1, wh - s.t - s.b);
+  ROT = COARSE && ah > aw * 1.1 && Math.min(ww, wh) < 600;
+  SCALE = ROT ? Math.min(ah / W, aw / H) : Math.min(aw / W, ah / H);
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   const cw = Math.round(W * SCALE), ch = Math.round(H * SCALE);
-  OX = Math.round((ww - cw) / 2); OY = Math.round((wh - ch) / 2);
+  if (ROT) {
+    const left = s.l + Math.round((aw - ch) / 2), top = s.t + Math.round((ah - cw) / 2);
+    OX = left + ch; OY = top;
+    stage.style.transform = 'translate(' + OX + 'px,' + OY + 'px) rotate(90deg)';
+  } else {
+    OX = s.l + Math.round((aw - cw) / 2); OY = s.t + Math.round((ah - ch) / 2);
+    stage.style.transform = 'translate(' + OX + 'px,' + OY + 'px)';
+  }
+  stage.style.width = cw + 'px'; stage.style.height = ch + 'px';
   cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
-  cv.style.left = OX + 'px'; cv.style.top = OY + 'px';
-  cv.width = Math.max(1, Math.round(cw * DPR)); cv.height = Math.max(1, Math.round(ch * DPR));
-  uiRoot.style.transform = 'translate(' + OX + 'px,' + OY + 'px) scale(' + SCALE + ')';
+  const pw = Math.max(1, Math.round(cw * DPR)), ph = Math.max(1, Math.round(ch * DPR));
+  if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+  uiRoot.style.transform = 'scale(' + SCALE + ')';
 }
+function resizeSoon() { resize(); setTimeout(resize, 120); setTimeout(resize, 450); }
 window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', resizeSoon);
+try { if (window.visualViewport) window.visualViewport.addEventListener('resize', resize); } catch (e) { /* ignore */ }
 resize();
 
 // ---------- math ----------
@@ -151,13 +193,13 @@ function nm(kind) {
 const Keys = { down: Object.create(null), hit: Object.create(null) };
 const KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', Space: 'action', Enter: 'action', NumpadEnter: 'action', Escape: 'pause', KeyP: 'pause', KeyM: 'mute', KeyR: 'restart', KeyQ: 'quit' };
 const Ptr = { x: -999, y: -999, down: false, up: false, taps: [], active: new Map(), type: 'mouse' };
-const COARSE = (() => { try { return window.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
 const isTouch = () => COARSE || Ptr.type === 'touch';
 
 window.addEventListener('keydown', e => {
   const tag = e.target && e.target.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA') {
-    if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); e.target.blur(); Keys.hit.action = true; }
+    // Enter starts the day on a computer; on a phone the keyboard's Done just closes the keyboard
+    if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.key === 'Enter') { e.preventDefault(); e.target.blur(); if (!isTouch()) Keys.hit.action = true; }
     return;
   }
   const k = KEYMAP[e.code]; if (!k) return;
@@ -169,9 +211,13 @@ window.addEventListener('keydown', e => {
 });
 window.addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (k) Keys.down[k] = false; });
 window.addEventListener('blur', () => { Keys.down = Object.create(null); Ptr.active.clear(); Ptr.down = false; });
-document.addEventListener('pointerdown', () => AudioSys.unlock(), true);
+// browsers only let sound start from certain events (on touch screens: pointerup / touchend / click), so try them all
+for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click']) document.addEventListener(ev, () => AudioSys.unlock(), true);
 
-function toLogical(e) { return { x: (e.clientX - OX) / SCALE, y: (e.clientY - OY) / SCALE }; }
+function toLogical(e) {
+  if (ROT) return { x: (e.clientY - OY) / SCALE, y: (OX - e.clientX) / SCALE };
+  return { x: (e.clientX - OX) / SCALE, y: (e.clientY - OY) / SCALE };
+}
 cv.addEventListener('pointerdown', e => {
   e.preventDefault();
   const p = toLogical(e);
@@ -312,7 +358,7 @@ function sceneUpdate(dt) {
   if (scene && (!trans || trans.switched) && !paused) scene.update(dt);
 }
 const Flow = {
-  start(mode, list) { G.mode = mode; G.queue = list.slice(); if (mode === 'story') { G.res = {}; Ach.reset(); } this.next(); },
+  start(mode, list) { goBig(); armBack(); G.mode = mode; G.queue = list.slice(); if (mode === 'story') { G.res = {}; Ach.reset(); } this.next(); },
   next() { const n = G.queue.shift(); go(n || 'title'); },
 };
 
@@ -324,6 +370,8 @@ const AudioSys = {
     try {
       if (!this.ac) {
         const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+        // iPhone: play through the silent switch like a video would (the in-game mute button still works)
+        try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) { /* older Safari */ }
         this.ac = new AC();
         this.master = this.ac.createGain(); this.master.gain.value = this.muted ? 0 : 0.85; this.master.connect(this.ac.destination);
         this.music = this.ac.createGain(); this.music.gain.value = 0.3; this.music.connect(this.master);
@@ -331,7 +379,7 @@ const AudioSys = {
         const len = Math.floor(this.ac.sampleRate * 2); this.noiseBuf = this.ac.createBuffer(1, len, this.ac.sampleRate);
         const d = this.noiseBuf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
       }
-      if (this.ac.state === 'suspended') { const p = this.ac.resume(); if (p && p.catch) p.catch(() => {}); }
+      if (this.ac.state !== 'running' && document.visibilityState !== 'hidden') { const p = this.ac.resume(); if (p && p.catch) p.catch(() => {}); }
     } catch (e) { /* audio unavailable */ }
   },
   setMuted(m) { this.muted = m; Store.set('muted', m); if (this.master) this.master.gain.setTargetAtTime(m ? 0 : 0.85, this.ac.currentTime, 0.03); },
@@ -511,6 +559,60 @@ function playHappyBirthday(bpm) {
   for (const [n, b] of [['C3', 3], ['G2', 3], ['G2', 3], ['C3', 3], ['C3', 3], ['F2', 3], ['G2', 3], ['C3', 3]]) { Inst.bass(n2m(n), tb, b * beat * 0.95); tb += b * beat; }
   return t - t0;
 }
+
+// ---- 02b_phone.js ----
+// ===================== PHONE COMFORT =====================
+// Little buzzes on Android (iPhones ignore vibrate), screen stays on while the game is open, the game
+// pauses and goes quiet when the phone switches apps, fullscreen + landscape on Android when a run starts,
+// and a stray back swipe pauses the run instead of closing the page.
+const VIB = { rep: 12, gift: 15, crash: 70, bonk: 60, clang: 60, trombone: [90, 60, 90], siren: [50, 40, 50, 40, 50], match: [20, 30, 20], airhorn: [40, 30, 40, 30, 80], fart: [30, 20, 60] };
+function buzz(p) { try { if (!A.muted && isTouch() && navigator.vibrate) navigator.vibrate(p); } catch (e) { /* not supported */ } }
+for (const k in VIB) { const f = SFX[k]; if (f) SFX[k] = function () { buzz(VIB[k]); return f.apply(SFX, arguments); }; }
+
+let wakeLock = null, wakeAsking = false;
+function keepAwake() {
+  if (!COARSE || wakeLock || wakeAsking || document.visibilityState !== 'visible') return;
+  try {
+    if (!navigator.wakeLock) return;
+    wakeAsking = true;
+    navigator.wakeLock.request('screen').then(l => { wakeAsking = false; wakeLock = l; l.addEventListener('release', () => { wakeLock = null; }); }, () => { wakeAsking = false; });
+  } catch (e) { wakeAsking = false; }
+}
+document.addEventListener('pointerup', keepAwake, true);
+
+function pauseGame() {
+  Keys.down = Object.create(null); Ptr.active.clear(); Ptr.down = false;
+  if (!paused && scene && scene.canPause && scene.canPause() && !trans) { paused = true; if (scene.onPause) scene.onPause(); }
+}
+document.addEventListener('visibilitychange', () => {
+  try {
+    if (document.visibilityState === 'hidden') { pauseGame(); if (A.ac && A.ac.state === 'running') A.ac.suspend(); }
+    else { if (A.ac && A.ac.state !== 'running') { const p = A.ac.resume(); if (p && p.catch) p.catch(() => {}); } keepAwake(); }
+  } catch (e) { /* ignore */ }
+});
+
+function goBig() {
+  if (!COARSE) return;
+  try {
+    const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!req || document.fullscreenElement || document.webkitFullscreenElement) return;
+    const lock = () => { try { const o = screen.orientation; if (o && o.lock) o.lock('landscape').catch(() => {}); } catch (e) { /* ignore */ } };
+    const p = req.call(el, { navigationUI: 'hide' });
+    if (p && p.then) p.then(lock, () => {}); else lock();
+  } catch (e) { /* ignore */ }
+}
+for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, resizeSoon);
+
+// Android's back gesture would close a tab opened from a QR code; iPhones have no such problem
+const ANDROID = /Android/i.test(navigator.userAgent || '');
+let backArmed = false;
+function armBack() { if (!ANDROID || backArmed) return; try { history.pushState({ lvl31: 1 }, ''); backArmed = true; } catch (e) { /* ignore */ } }
+window.addEventListener('popstate', () => {
+  if (!backArmed) return;
+  backArmed = false;
+  if (scene && scene.canPause && scene.canPause() && !trans) pauseGame();
+  else if (scene && !(scene instanceof TitleScene)) go('title');
+});
 
 // ---- 03_art.js ----
 // ===================== ART =====================
@@ -1376,14 +1478,16 @@ function drawGoatBody(x, y, s, flip, t) {
 
 // ---- 04_level.js ----
 // ===================== LEVEL FRAMEWORK & SHARED UI =====================
+// a keyboard key; with o.pill a rounded finger "gesture" chip (TAP, HOLD, swipe arrows) for touch screens
 function drawKey(x, y, label, o) {
   o = o || {};
   setFont(15, 700);
   const isArrow = label === '<' || label === '>' || label === '^' || label === 'v';
-  const w = isArrow ? 34 : Math.max(34, ctx.measureText(label).width + 20), h = 34;
-  fillRR(x, y - h / 2 + 4, w, h, 8, o.active ? '#b3203d' : '#0f1530');
-  fillRR(x, y - h / 2, w, h - 2, 8, o.active ? '#ff4d6d' : '#f4f6ff');
-  const ink = o.active ? '#fff' : '#141a33';
+  const h = 34, w = isArrow ? (o.pill ? 44 : 34) : Math.max(34, ctx.measureText(label).width + (o.pill ? 26 : 20)), r = o.pill ? h / 2 : 8;
+  const hot = o.active || o.pill;
+  fillRR(x, y - h / 2 + 4, w, h, r, hot ? '#b3203d' : '#0f1530');
+  fillRR(x, y - h / 2, w, h - 2, r, hot ? '#ff4d6d' : '#f4f6ff');
+  const ink = hot ? '#fff' : '#141a33';
   if (isArrow) {
     const cx = x + w / 2, cy = y - 1, s = 7;
     ctx.fillStyle = ink; ctx.beginPath();
@@ -1396,10 +1500,10 @@ function drawKey(x, y, label, o) {
   return w;
 }
 function drawIntroCard(info, t) {
-  const a = easeOut(clamp(t / 0.35, 0, 1));
+  const a = easeOut(clamp(t / 0.35, 0, 1)), touch = isTouch() && !!info.touchLines, lines = touch ? info.touchLines : info.lines;
   ctx.save();
   ctx.fillStyle = 'rgba(8,10,28,' + (0.55 * a).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H);
-  const cw = 660, ch = 222 + info.lines.length * 40, x = (W - cw) / 2, y = (H - ch) / 2 + (1 - a) * 40;
+  const cw = 660, ch = 222 + lines.length * 40, x = (W - cw) / 2, y = (H - ch) / 2 + (1 - a) * 40;
   ctx.globalAlpha = a;
   fillRR(x, y + 8, cw, ch, 28, 'rgba(0,0,0,0.35)');
   fillRR(x, y, cw, ch, 28, '#141a33');
@@ -1410,9 +1514,9 @@ function drawIntroCard(info, t) {
   text(info.title, W / 2, y + 60, { size: 54, weight: 700, color: '#fff', shadow: 'rgba(0,0,0,0.4)', sy: 4 });
   text(info.sub, W / 2, y + 104, { size: 20, weight: 500, color: '#ffd166', maxW: cw - 60 });
   let ly = y + 152;
-  for (const [keys, desc] of info.lines) {
+  for (const [keys, desc] of lines) {
     let kx = x + 44;
-    if (keys) for (const k of keys) kx += drawKey(kx, ly, k) + 6;
+    if (keys) for (const k of keys) kx += drawKey(kx, ly, k, { pill: touch }) + 6;
     else circle(x + 62, ly, 5, info.color);
     text(desc, x + 196, ly, { size: 18, weight: 500, align: 'left', color: '#e6e9ff', maxW: cw - 222 });
     ly += 40;
@@ -1512,18 +1616,19 @@ class Level {
 const BTN_MUTE = { x: 930, y: 26, r: 17 }, BTN_PAUSE = { x: 888, y: 26, r: 17 };
 const PAUSE_BTNS = [['Resume', 'resume'], ['Restart level', 'restart'], ['Quit to menu', 'quit']];
 function globalInput() {
-  if (In.hit('mute') || In.tapCircle(BTN_MUTE.x, BTN_MUTE.y, BTN_MUTE.r + 8)) A.setMuted(!A.muted);
+  const pad = isTouch() ? 14 : 8; // fingers get a bigger target than the mouse
+  if (In.hit('mute') || In.tapCircle(BTN_MUTE.x, BTN_MUTE.y, BTN_MUTE.r + pad)) A.setMuted(!A.muted);
   const can = !!(scene && scene.canPause && scene.canPause()) && !trans;
   if (!can) { paused = false; return; }
   if (!paused) {
-    if (In.hit('pause') || In.tapCircle(BTN_PAUSE.x, BTN_PAUSE.y, BTN_PAUSE.r + 8)) { paused = true; SFX.click(); Keys.down = Object.create(null); }
+    if (In.hit('pause') || In.tapCircle(BTN_PAUSE.x, BTN_PAUSE.y, BTN_PAUSE.r + pad)) { paused = true; SFX.click(); Keys.down = Object.create(null); if (scene.onPause) scene.onPause(); }
     return;
   }
   let act = null;
   if (In.hit('pause') || In.hit('action')) act = 'resume';
   if (In.hit('restart')) act = 'restart';
   if (In.hit('quit')) act = 'quit';
-  PAUSE_BTNS.forEach((b, i) => { if (In.tapIn(380, 226 + i * 58, 200, 46)) act = b[1]; });
+  PAUSE_BTNS.forEach((b, i) => { if (In.tapIn(370, 220 + i * 58, 220, 58)) act = b[1]; });
   for (const t of Ptr.taps) t.used = true;
   if (act) {
     SFX.click(); paused = false; Keys.hit = Object.create(null);
@@ -1546,7 +1651,7 @@ function drawPause() {
   ctx.fillStyle = 'rgba(8,10,28,0.72)'; ctx.fillRect(0, 0, W, H);
   text('PAUSED', W / 2, 172, { size: 52, weight: 700 });
   PAUSE_BTNS.forEach((b, i) => { fillRR(380, 226 + i * 58, 200, 46, 14, i === 0 ? '#ff4d6d' : 'rgba(255,255,255,0.14)'); text(b[0], W / 2, 249 + i * 58, { size: 20, weight: 600 }); });
-  text('Esc = resume · R = restart · Q = menu', W / 2, 420, { size: 15, weight: 500, color: '#b9bfe6' });
+  if (!isTouch()) text('Esc = resume · R = restart · Q = menu', W / 2, 420, { size: 15, weight: 500, color: '#b9bfe6' });
 }
 
 // ---- 05_title.js ----
@@ -1560,6 +1665,8 @@ function buildMenu() {
   const nameIn = document.getElementById('nameIn');
   nameIn.value = G.name;
   nameIn.addEventListener('input', () => { G.name = nameIn.value; Store.set('name', G.name.trim()); });
+  // phones scroll the page to show the field above the keyboard: put everything back afterwards
+  nameIn.addEventListener('blur', () => { try { window.scrollTo(0, 0); } catch (e) { /* ignore */ } resizeSoon(); });
   const box = document.getElementById('swFace');
   for (const [val, label] of [['photo', 'Real photo'], ['cartoon', 'Cartoon']]) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'txt' + (G.face === val ? ' on' : ''); b.textContent = label;
@@ -1683,6 +1790,7 @@ class GymLevel extends Level {
     super('gym', {
       tag: '08:00 · LEVEL 1', title: 'LEG DAY', sub: '31 squats for 31 years. Your knees have been notified.', color: '#ff8a3d',
       lines: [[['<', '>'], 'Alternate LEFT and RIGHT like your life depends on it'], [['A', 'D'], 'Work too. On a phone: tap the left and right side'], [null, 'Every 6 reps the bar gets... weirder. 40 seconds.']],
+      touchLines: [[['LEFT', 'RIGHT'], 'Tap left, right, left, right. FAST.'], [null, 'Same side twice? The bar wobbles. Alternate!'], [null, 'Every 6 reps the bar gets... weirder. 40 seconds.']],
     });
     this.p = 1; this.st = 'stand'; this.sT = 0; this.reps = 0; this.vol = 0; this.wi = 0; this.last = null; this.buf = 0; this.same = 0;
     this.time = GYM.TIME; this.wob = 0; this.badCD = 0; this.say = "Ready, " + nm('short') + "? I'm Brosef. I spot."; this.sayT = 99;
@@ -1933,6 +2041,7 @@ class SkiUpLevel extends Level {
     super('skiup', {
       tag: '10:30 · LEVEL 2', title: 'SKIN UP', sub: 'Walking uphill. On purpose. Apparently for fun.', color: '#2ec4b6',
       lines: [[['SPACE'], 'Hold to climb (or hold the mouse / your finger)'], [null, 'Faster heart = faster climb. Red zone = BONK'], [['^'], 'Press UP at the kick-turn signs'], [null, 'Svařák, pivo and chlebíček are on the way up']],
+      touchLines: [[['HOLD'], 'Hold a finger anywhere to climb'], [null, 'Faster heart = faster climb. Red zone = BONK'], [['TAP'], 'Tap at the kick-turn signs'], [null, 'Svařák, pivo and chlebíček are on the way up']],
     });
     this.X = 0; this.v = 0; this.hr = 84; this.time = 0; this.bonkT = 0; this.bonks = 0; this.turnI = 0; this.turnsOK = 0; this.qte = null;
     this.dir = 1; this.snackI = 0; this.snacks = 0; this.ph = 0; this.bg = 0; this.breathT = 0; this.hbT = 0; this.held = false; this.sub = null;
@@ -2197,7 +2306,8 @@ class SkiDownLevel extends Level {
   constructor() {
     super('skidown', {
       tag: '13:00 · LEVEL 3', title: 'RIP DOWN', sub: 'Skins off. Dignity optional.', color: '#4cc9f0',
-      lines: [[['<', '>'], 'Steer (or hold the mouse / finger where you want to go)'], [['v'], 'Tuck for extra speed'], [null, 'Grab powder, gifts and svařák. Hit kickers. Dodge everything else']],
+      lines: [[['<', '>'], 'Steer (or hold the mouse where you want to go)'], [['v'], 'Tuck for extra speed'], [null, 'Grab powder, gifts and svařák. Hit kickers. Dodge everything else']],
+      touchLines: [[['LEFT', 'RIGHT'], 'Hold a side of the screen to steer'], [['BOTH'], 'Hold both sides to tuck for extra speed'], [null, 'Grab powder, gifts and svařák. Hit kickers. Dodge everything else']],
     });
     this.x = 480; this.vx = 0; this.spd = 0; this.dist = 0; this.objs = []; this.nextSpawn = 70; this.score = 0; this.pow = 0; this.gifts = 0; this.tricks = 0; this.crashes = 0; this.time = 0;
     this.crashT = 0; this.inv = 0; this.air = 0; this.airMax = 0.9; this.trick = ''; this.spin = 0; this.tracks = []; this.fin = null; this.svarak = 0; this.eagle = false;
@@ -2219,17 +2329,30 @@ class SkiDownLevel extends Level {
     if (Math.random() < 0.85) this.objs.push({ type: 'edge', x: rand(-14, 26), y: y + rand(-20, 20), s: rand(0.9, 1.4) });
     if (Math.random() < 0.85) this.objs.push({ type: 'edge', x: rand(W - 26, W + 14), y: y + rand(-20, 20), s: rand(0.9, 1.4) });
   }
+  // fingers: hold the left / right half to steer (thumbs stay at the edges, out of the way), both halves = tuck.
+  // mouse: hold where you want to go.
+  touchSide() {
+    let l = false, r = false;
+    for (const p of Ptr.active.values()) { if (p.x < W / 2) l = true; else r = true; }
+    this.sideL = l; this.sideR = r;
+    return l && r ? 'both' : l ? 'left' : r ? 'right' : null;
+  }
   play(dt) {
     this.time += dt;
-    const steer = (In.down('right') ? 1 : 0) - (In.down('left') ? 1 : 0);
+    let steer = (In.down('right') ? 1 : 0) - (In.down('left') ? 1 : 0), tuck = In.down('down'), follow = false;
+    this.sideL = this.sideR = false;
+    if (!steer && Ptr.down) {
+      if (Ptr.type === 'touch') { const s = this.touchSide(); if (s === 'both') tuck = true; else if (s) steer = s === 'right' ? 1 : -1; }
+      else follow = true;
+    }
     let ax = steer * 2800;
-    if (!steer && Ptr.down) ax = clamp((Ptr.x - this.x) * 22 - this.vx * 5, -2800, 2800);
+    if (follow) ax = clamp((Ptr.x - this.x) * 22 - this.vx * 5, -2800, 2800);
     if (this.crashT > 0) {
       this.crashT -= dt; this.spd *= Math.exp(-7 * dt); this.vx *= Math.exp(-8 * dt);
       if (this.crashT <= 0) this.inv = 1.3;
     } else {
-      this.vx += ax * dt; this.vx *= Math.exp(-((steer || Ptr.down) ? 2.2 : 5.5) * dt); this.vx = clamp(this.vx, -430, 430);
-      this.tuck = In.down('down');
+      this.vx += ax * dt; this.vx *= Math.exp(-((steer || follow) ? 2.2 : 5.5) * dt); this.vx = clamp(this.vx, -430, 430);
+      this.tuck = tuck;
       const k = clamp(this.dist / SKIDOWN.LEN, 0, 1);
       const vmax = (310 + 150 * k) * (this.tuck ? 1.28 : 1) * (1 - Math.abs(this.vx) / 430 * 0.18);
       this.spd += (vmax - this.spd) * Math.min(1, dt * (this.spd < vmax ? 1.3 : 2.5));
@@ -2380,6 +2503,19 @@ class SkiDownLevel extends Level {
     panel(W - 216, 58, 198, 64); text(left > 0 ? 'Hut in ' + fmtNum(left) + ' m' : 'Hut!', W - 117, 80, { size: 20, weight: 700, color: '#9fe7ff' });
     fillRR(W - 200, 98, 166, 10, 5, 'rgba(255,255,255,0.15)'); fillRR(W - 200, 98, Math.max(10, 166 * clamp(this.dist / SKIDOWN.LEN, 0, 1)), 10, 5, '#4cc9f0');
     if (this.phase === 'play' && this.pt < 4 && !isTouch()) { const a = clamp(4 - this.pt, 0, 1); ctx.save(); ctx.globalAlpha = a; drawKey(W / 2 - 64, 508, '<'); drawKey(W / 2 - 24, 508, 'v'); drawKey(W / 2 + 16, 508, '>'); ctx.restore(); }
+    if (this.phase === 'play' && isTouch()) this.drawThumbPads();
+  }
+  drawThumbPads() {
+    const intro = clamp(4 - this.pt, 0, 1), both = this.sideL && this.sideR;
+    for (const [s, held] of [[-1, this.sideL], [1, this.sideR]]) {
+      const w = 136, h = 54, x = s < 0 ? 16 : W - 16 - w, y = H - h - 14, cy = y + h / 2;
+      ctx.save(); ctx.globalAlpha = held ? 0.85 : 0.22 + 0.6 * intro;
+      fillRR(x, y, w, h, h / 2, held ? '#ff4d6d' : 'rgba(12,16,38,0.75)');
+      const ax = s < 0 ? x + 24 : x + w - 24;
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(ax + s * 9, cy); ctx.lineTo(ax - s * 6, cy - 11); ctx.lineTo(ax - s * 6, cy + 11); ctx.closePath(); ctx.fill();
+      text(both ? 'TUCK' : 'HOLD', s < 0 ? x + 80 : x + w - 80, cy + 1, { size: 19, weight: 700 });
+      ctx.restore();
+    }
   }
 }
 
@@ -2471,8 +2607,9 @@ function drawProfileCard(p, x, y, w, h) {
   let by = y + h - 14 - (rows.length - 1) * 26;
   for (const row of rows) { let cx = x + 14; for (const [t, cw] of row) { fillRR(cx, by - 11, cw, 22, 11, 'rgba(255,255,255,0.18)'); text(t, cx + cw / 2, by, { size: 12, weight: 600 }); cx += cw + 6; } by += 26; }
   let ty = y + h - 14 - rows.length * 26 - 4;
-  setFont(14, 500); const lines = wrapText(p.bio, w - 28).slice(0, 4);
-  for (let i = lines.length - 1; i >= 0; i--) { text(lines[i], x + 14, ty, { size: 14, weight: 500, align: 'left', color: '#eceaff' }); ty -= 19; }
+  const bs = isTouch() ? 16 : 14, lh = isTouch() ? 21 : 19; // a touch bigger on phones, where the whole game is scaled down
+  setFont(bs, 500); const lines = wrapText(p.bio, w - 28).slice(0, 4);
+  for (let i = lines.length - 1; i >= 0; i--) { text(lines[i], x + 14, ty, { size: bs, weight: 500, align: 'left', color: '#eceaff' }); ty -= lh; }
   text('📍 ' + p.dist, x + 14, ty - 2, { size: 13, weight: 500, align: 'left', color: '#c9c5ef' });
   text(p.name + ', ' + p.age, x + 14, ty - 30, { size: 27, weight: 700, align: 'left', maxW: w - 30 });
   ctx.restore();
@@ -2504,6 +2641,7 @@ class SwipeLevel extends Level {
     super('swipe', {
       tag: '19:00 · LEVEL 4', title: 'SWIPE NIGHT', sub: 'Find love before your phone dies', color: '#ff4d6d',
       lines: [[['>'], 'Swipe RIGHT on mountain and gym people'], [['<'], 'Swipe LEFT on red flags'], [['^'], 'SUPER LIKE: you only get one'], [null, 'Your RIZZ comes from how the day went. Battery: 31%']],
+      touchLines: [[['>'], 'Swipe RIGHT on mountain and gym people'], [['<'], 'Swipe LEFT on red flags'], [['^'], 'Swipe UP to SUPER LIKE: you only get one'], [null, 'Your RIZZ comes from how the day went. Battery: 31%']],
     });
     this.hudAlways = true;
     const R = G.res;
@@ -2733,6 +2871,7 @@ class PartyLevel extends Level {
     super('party', {
       tag: '21:00 · FINALE', title: 'THE PARTY', sub: '31 candles. One man. Questionable lung capacity.', color: '#ff4d6d',
       lines: [[['SPACE'], 'Hold to blow (or hold the mouse / your finger)'], [null, 'Out of breath? Let go, breathe in, blow again'], [null, 'Do NOT trust every candle']],
+      touchLines: [[['HOLD'], 'Hold a finger anywhere to blow'], [null, 'Out of breath? Let go, breathe in, blow again'], [null, 'Do NOT trust every candle']],
     });
     const R = G.res;
     this.maxLung = 1.9 + (R.skiup ? R.skiup.stars * 0.25 : 0.4) + (R.gym ? R.gym.stars * 0.1 : 0.15);
@@ -2749,6 +2888,7 @@ class PartyLevel extends Level {
     Music.play(SONGS.party);
   }
   exit() { this.stopBlow(); }
+  onPause() { this.stopBlow(); }
   canPause() { return this.phase === 'play'; }
   stopBlow() { this.blowing = false; this.blowT = 0; if (this.snd) { this.snd.stop(); this.snd = null; } }
   play(dt) {
@@ -2992,7 +3132,7 @@ function boot() {
   scene = SCENES.title(); trans = { t: 0.28, d: 0.28, name: 'title', switched: true };
   requestAnimationFrame(t => { lastT = t; requestAnimationFrame(frame); });
 }
-window.__game = { G, go, Flow, SCENES, In, Keys, Ptr, PHOTO, get scene() { return scene; } };
+window.__game = { G, go, Flow, SCENES, In, Keys, Ptr, PHOTO, get scene() { return scene; }, get paused() { return paused; }, get rot() { return ROT; } };
 boot();
 
 })();
